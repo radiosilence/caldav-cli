@@ -46,6 +46,7 @@ roxmltree = "0.21.1"
 percent-encoding = "2"
 uuid = { version = "1", features = ["v4"] }
 rrule = "0.14"
+mimalloc = "0.1.52"
 
 [dev-dependencies]
 tempfile = "3"
