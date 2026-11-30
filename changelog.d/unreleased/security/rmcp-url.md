@@ -1,0 +1,1 @@
+- **rmcp 3.12 and url 2.5.9.** rmcp before 3.9 buffered Streamable HTTP response bodies without a limit (RUSTSEC-2026-0462), and url before 2.5.9 overflowed the stack in `Url::origin()` on nested `blob:` URLs (RUSTSEC-2026-0592). The rest of the lockfile is brought up to date with them.
