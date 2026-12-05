@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2
+
+### Security
+
+- **TLS prefers post-quantum key exchange.** rustls moves to 0.23.48, which always offers the hybrid X25519MLKEM768 group first, so a TLS session with a server that supports it cannot be decrypted later by a quantum computer.
+
+### Internal
+
+- **Cargo dependencies updated.** `cargo update` moves 23 crate(s) to their newest releases: `android_system_properties`, `anstream`, `anstyle`, `anstyle-parse`, `anstyle-query`, `anstyle-wincon`, `cc`, `colorchoice`, `find-msvc-tools`, `futures-lite`, `http`, `jiff`, `jiff-core`, `jiff-static`, `pin-project-lite`, `polling`, `rmcp`, `rmcp-macros`, `rustc-hash`, `rustls`, `sha2`, `windows-link`, `windows-sys`.
+
 ## 0.7.1
 
 ### Security
