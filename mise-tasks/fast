@@ -3,4 +3,4 @@
 set -euo pipefail
 git diff --quiet Cargo.lock || { echo 'Cargo.lock has uncommitted changes'; exit 1; }
 cargo fmt --all -- --check
-mise-tasks/changelog/_default --lint
+mise run changelog --lint
