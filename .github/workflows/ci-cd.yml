@@ -160,6 +160,10 @@ jobs:
               ;;
           esac
           touches() { [ "$(grep -E "$1" <<< "$files" | grep -cvE '\.md$')" -gt 0 ]; }
+          # A workflow change counts for every job on main, and on a pull request
+          # only for the workflow lint: a full run for every CI edit buys nothing
+          # main's own run does not catch.
+          github='|^\.github/'; [ "${{ github.event_name }}" != pull_request ] || github=
           if [ "$state" != "OPEN" ]; then
             echo "pull request #$PR is no longer open -- skipping everything"
             rust=false docker=false deps=false changelog=false workflows=false release=false
@@ -170,18 +174,18 @@ jobs:
             printf '%s\n' "$files" | sed 's/^/  /'
             # Anything cargo compiles or that decides how. askama compiles
             # templates/ into the binary.
-            touches '^src/|^templates/|^tests/|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain|^\.github/' || rust=false
+            touches '^src/|^templates/|^tests/|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || rust=false
             # The static binaries and the image that copies them in. Check
             # already covers the code, so a pull request builds these only
             # when the recipe or the lockfile changed, since the musl build
             # compiles C dependencies (aws-lc-sys) the tests' glibc build does
             # not; main whenever the binary changed, since CD ships it.
             if [ "$EVENT" = "pull_request" ] || [ "$rust" = false ]; then
-              touches '^Dockerfile$|^Cargo\.lock$|^\.github/' || docker=false
+              touches '^Dockerfile$|^Cargo\.lock$'"$github" || docker=false
             fi
             if [ "$EVENT" = "pull_request" ]; then
               # A new advisory can land on any day; main audits every push.
-              touches '^Cargo\.(toml|lock)$|^\.cargo/|^\.github/' || deps=false
+              touches '^Cargo\.(toml|lock)$|^\.cargo/'"$github" || deps=false
             fi
             touches '^\.github/(workflows|actions)/' || workflows=false
             [ "$(grep -cE '^changelog\.d/|^CHANGELOG\.md$|^scripts/(test_)?changelog\.py$|^\.github/' <<< "$files")" -gt 0 ] || changelog=false
