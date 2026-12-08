@@ -552,12 +552,12 @@ code path; iCloud is simply the one that needs the accommodations.
 
 ## Development
 
-Tools are pinned in `mise.toml` and tasks live in the `justfile`.
+Tools are pinned in `mise.toml` and tasks live in the `mise-tasks/`.
 
 ```bash
-just check          # what CI runs: actionlint, fmt, clippy -D warnings, tests, the changelog
-just fast           # the checks that take seconds; the pre-push hook runs these
-just hooks          # install the lefthook git hooks
+mise run check          # what CI runs: actionlint, fmt, clippy -D warnings, tests, the changelog
+mise run fast           # the checks that take seconds; the pre-push hook runs these
+mise run setup:hooks          # install the lefthook git hooks
 ```
 
 The tests include an end-to-end suite against a mock server.
@@ -567,7 +567,7 @@ by hand, so pull requests never conflict on it. Each change adds one
 `- **Lead.** Detail.` file under `changelog.d/unreleased/<section>/`, named
 `<pr>-<slug>.md`; see `changelog.d/README.md`.
 
-`just release patch|minor|major` (or an exact `X.Y.Z`) opens a release PR that
+`mise run release patch|minor|major` (or an exact `X.Y.Z`) opens a release PR that
 bumps the version and turns the unreleased fragments into the release.
 Merging it is the release: CI pushes the image's version tags, then creates
 the GitHub release with the binaries and that changelog section as notes.

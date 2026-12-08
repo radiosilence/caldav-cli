@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="What CI checks: workflows, format, lint with warnings as errors, tests, the changelog"
+set -euo pipefail
+actionlint
+git diff --quiet Cargo.lock || { echo 'Cargo.lock has uncommitted changes'; exit 1; }
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features --locked -- -D warnings
+cargo test --all-features --locked
+mise-tasks/changelog/test
+mise-tasks/changelog/_default --lint
