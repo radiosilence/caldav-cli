@@ -6,5 +6,4 @@ git diff --quiet Cargo.lock || { echo 'Cargo.lock has uncommitted changes'; exit
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features --locked -- -D warnings
 cargo test --all-features --locked
-mise-tasks/changelog/test
-mise-tasks/changelog/_default --lint
+mise run changelog --lint
