@@ -181,10 +181,8 @@ jobs:
             if [ "$rust" = false ]; then
               touches '^Dockerfile$'"$github" || docker=false
             fi
-            if [ "$EVENT" = "pull_request" ]; then
-              # A new advisory can land on any day; main audits every push.
-              touches '^Cargo\.(toml|lock)$|^\.cargo/'"$github" || deps=false
-            fi
+            # A pull request runs no audit: an advisory can land on any day, so main
+            # audits every push, and a release waits for it.
             touches '^\.github/(workflows|actions)/' || workflows=false
             [ "$(grep -cE '^changelog\.d/|^CHANGELOG\.md$|^mise\.toml$|^\.github/' <<< "$files")" -gt 0 ] || changelog=false
           fi
@@ -285,7 +283,7 @@ jobs:
     name: Security Audit
     runs-on: ubuntu-24.04
     needs: changes
-    if: needs.changes.outputs.deps == 'true'
+    if: github.event_name != 'pull_request' && needs.changes.outputs.deps == 'true'
     timeout-minutes: 15
     permissions:
       contents: read
