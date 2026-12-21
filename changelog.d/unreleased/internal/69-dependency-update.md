@@ -1,1 +1,1 @@
-- **Dependencies are updated.** Every crate moves to its newest compatible release that is at least three days old.
+- **Dependencies are updated.** Every crate moves to its newest compatible release that is at least three days old. `cargo audit` runs directly rather than through an action that failed scheduled runs.
