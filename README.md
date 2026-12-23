@@ -556,8 +556,8 @@ Tools are pinned in `mise.toml` and tasks live in the `mise-tasks/`.
 
 ```bash
 mise run check          # what CI runs: actionlint, fmt, clippy -D warnings, tests, the changelog
-mise run fast           # the checks that take seconds; the pre-push hook runs these
-mise run setup:hooks          # install the lefthook git hooks
+mise run fast           # the checks that take seconds; the pre-push hook makes the same ones
+mise run setup:hooks          # install the git hooks in hk.pkl
 ```
 
 The tests include an end-to-end suite against a mock server.
