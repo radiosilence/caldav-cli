@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.4
+
+### Internal
+
+- **Shared release tasks.** `changelog`, `release` and a new `unreleased` (what is waiting to be released; exit 1 when nothing is) come from radiosilence/repo-tools at a pinned commit, in place of copies that had drifted.
+- **Shared tasks from repo-tools' main.** `changelog`, `unreleased`, `release`, `fmt`, `audit` and `setup:hooks` come from radiosilence/repo-tools as a whole directory, so new shared tasks arrive without a change here; a task of the same name here still wins.
+- **Pull requests run the checks on Linux and build nothing.** A PR no longer builds the Linux binaries, the image or, for a release, the macOS binaries. Main builds all of them whenever the code changes, the macOS ones unsigned outside a release, so a break on either platform shows before a release depends on it.
+- **Dependencies are updated.** Every crate moves to its newest compatible release that is at least three days old. `cargo audit` runs directly rather than through an action that failed scheduled runs.
+- **Pull requests skip the security audit.** Pull requests run formatting, lint and tests; the security audit runs on `main`.
+- **Git hooks shared from repo-tools.** `hk.pkl` replaces `lefthook.yml` and amends the hooks every Rust repository uses, so a fix to them reaches this one without a pull request. Commits now set unstaged changes aside while formatting, and check staged workflows and scripts with actionlint and shellcheck. Run `mise run setup:hooks` to install them.
+
 ## 0.7.3
 
 ### Internal
