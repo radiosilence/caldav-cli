@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.5
+
+### Internal
+
+- **Cargo dependencies updated.** `tokio`.
+
 ## 0.7.4
 
 ### Internal
